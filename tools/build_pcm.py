@@ -16,6 +16,9 @@ from urllib.request import urlopen
 
 from pcm_manifest import collect_files, load_manifest
 
+# 川土微隔离器的副边地脚被误隐藏，已在 2026.1215.15 修复。
+WITHDRAWN_VERSIONS = {"2026.1215.14"}
+
 
 def json_bytes(value: object) -> bytes:
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
@@ -136,7 +139,11 @@ def main() -> None:
         for item in history
     ):
         raise ValueError("稳定版本必须高于索引中已有的稳定版本")
-    external_metadata["versions"].extend(history)
+    if args.version in WITHDRAWN_VERSIONS:
+        raise ValueError(f"不能重新发布已撤回的版本：{args.version}")
+    external_metadata["versions"].extend(
+        item for item in history if item["version"] not in WITHDRAWN_VERSIONS
+    )
     external_metadata["versions"].sort(key=version_key, reverse=True)
     catalog = json_bytes({"packages": [package for package in packages
                                       if package["identifier"] != identifier] + [external_metadata]})

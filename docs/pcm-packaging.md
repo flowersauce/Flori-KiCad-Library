@@ -95,6 +95,7 @@ python tools/build_pcm.py --version 2026.1104.123 --status testing
 下载地址只有在同名 Release 及附件实际上传后才有效；Actions 普通制品只用于“从文件安装”。
 
 发布后续版本时用 `--previous-packages <上一版 packages.json>` 合并历史。
+撤回错误版本时，在 `tools/build_pcm.py` 的 `WITHDRAWN_VERSIONS` 登记版本号和原因。新索引及外部元数据会排除该版本。确认新索引生效后再撤下对应 Release，保留 Git 标签以供追溯。
 也可用 `--previous-packages-url <HTTPS URL>`；仅 404 视为首版，其余网络错误直接失败。
 自动发布读取最新稳定 Release 的公开 `packages.json`，因此当前在线订阅方案要求仓库和附件公开可访问。
 正式版本应递增，已存在的版本或 Release 不覆盖。
