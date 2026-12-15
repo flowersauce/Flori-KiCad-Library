@@ -10,12 +10,13 @@ PCM 构建器读取导入记录和 Flori 迁移记录，移除临时备份字段
 
 CA-IS308x、CA-IS3115AW 和 CA-IS3642HW 的默认封装从 `PCM_Flori_Package:SOIC-16W_7.5x10.3mm_P1.27mm` 迁移至 [Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm](https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/10.0.0/Package_SO.pretty/SOIC-16W_7.5x10.3mm_P1.27mm.kicad_mod)。两者的 16 个焊盘编号、中心、尺寸和形状相同。旧工程中显式指定的封装需更新库 ID。
 
-- [CA-IS3115AW 1.08](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250929/CAIS3115AWdatasheetVersion1.08en202509231.pdf) 第 4 页引脚定义。原边 GNDP、副边 GNDS 各自采用原生叠脚。SEL 选择输出电压，不能悬空。
-- [CA-IS3642HW 1.08](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20240611/CAIS36xxdatasheetVersion1.08en.pdf) 第 6 页图 7-2。HW 版本 7 脚为 NC，保留两侧各自分开的接地引脚。
+- [CA-IS3115AW 1.08](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250929/CAIS3115AWdatasheetVersion1.08en202509231.pdf) 第 4 页引脚定义。SEL 选择输出电压，不能悬空。
+- 本组符号将同侧同名地脚放在同一连接点，显示 2、15 脚，隐藏其余同组地脚。此处偏离 KLC S4.3，以避免长编号列表挤出符号边框。WNX 的 7、10 脚独立保留为 NC。
+- [CA-IS3642HW 1.08](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20240611/CAIS36xxdatasheetVersion1.08en.pdf) 第 6 页图 7-2。HW 版本 7 脚为 NC。GNDA（2、8）和 GNDB（9、15）分别对齐 VDD 和 VISO。旧工程更新符号后需检查这两处地线连接。
 
 ### CA-IS308x 隔离收发器
 
-`PCM_Flori_IC` 采用原厂订货型号。按引脚布局区分三组，组内派生型号共用图形和引脚，各自记录速率、供电范围及手册。原有 `CA-IS3082CWX` 的库 ID、引脚编号和接线位置沿用，地脚改为 KiCad 10 原生叠脚。
+`PCM_Flori_IC` 采用原厂订货型号。按引脚布局区分三组，组内派生型号共用图形和引脚，各自记录速率、供电范围及手册。原有 `CA-IS3082CWX` 的库 ID、引脚编号和接线位置沿用。
 
 | 基础符号 | 派生型号 | 总线侧和地脚 |
 | --- | --- | --- |
