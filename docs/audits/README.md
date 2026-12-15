@@ -6,6 +6,27 @@
 新旧 ID、资源映射和 SHA-256 仍用于追溯，不因临时文件清理而删除。
 PCM 构建器读取导入记录和 Flori 迁移记录，移除临时备份字段后随包保留授权来源。
 
+## 川土微 SOIC16-WB 器件
+
+CA-IS308x、CA-IS3115AW 和 CA-IS3642HW 的默认封装从 `PCM_Flori_Package:SOIC-16W_7.5x10.3mm_P1.27mm` 迁移至 [Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm](https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/10.0.0/Package_SO.pretty/SOIC-16W_7.5x10.3mm_P1.27mm.kicad_mod)。两者的 16 个焊盘编号、中心、尺寸和形状相同。旧工程中显式指定的封装需更新库 ID。
+
+- [CA-IS3115AW 1.08](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250929/CAIS3115AWdatasheetVersion1.08en202509231.pdf) 第 4 页引脚定义。原边 GNDP、副边 GNDS 各自采用原生叠脚。SEL 选择输出电压，不能悬空。
+- [CA-IS3642HW 1.08](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20240611/CAIS36xxdatasheetVersion1.08en.pdf) 第 6 页图 7-2。HW 版本 7 脚为 NC，保留两侧各自分开的接地引脚。
+
+### CA-IS308x 隔离收发器
+
+`PCM_Flori_IC` 采用原厂订货型号。按引脚布局区分三组，组内派生型号共用图形和引脚，各自记录速率、供电范围及手册。原有 `CA-IS3082CWX` 的库 ID、引脚编号和接线位置沿用，地脚改为 KiCad 10 原生叠脚。
+
+| 基础符号 | 派生型号 | 总线侧和地脚 |
+| --- | --- | --- |
+| CA-IS3080WX | CA-IS3086WX | 全双工，11–14 脚依次为 Y、Z、B、A |
+| CA-IS3082WX | CA-IS3088WX、CA-IS3082CWX | 半双工，12/13 脚为 A/B，7/10 脚为 GNDA/GNDB |
+| CA-IS3082WNX | CA-IS3082CWNX、CA-IS3088CWNX | 半双工，12/13 脚为 A/B，7/10/11/14 脚为 NC |
+
+- [CA-IS308x 1.13](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250725/CAIS308xdatasheetVersion1.13en20250723.pdf) 第 2 页表 4-1、第 4–6 页图表 5-1 至 5-3。CA-IS3082WNX 的表 5-3 同时将 10 脚列为 GNDB 和 NC，符号按图 5-3 及 NC 行处理，设计时留空。
+- [CA-IS3082C / 3088C 1.01](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20260330/CAIS3082Cx3088CxdatasheetVersion1.01en202507041.pdf) 第 2 页选型表、第 4–5 页引脚定义。
+- 1.13 版第 22 页推荐焊盘长 1.65 mm、排距 9.75 mm，KiCad 官方封装焊盘长 2.05 mm、排距 9.30 mm，均为 0.60 mm 宽、1.27 mm 节距。
+
 ## XUNPU XH2.54 贴片封装
 
 2 位和 4 位变体使用 [KiCad Library Tools 的 KicadModTree](https://gitlab.com/kicad/libraries/kicad-library-tools/-/tree/090252c1f2429ceb8bd8ef2aa466b6c135f6273a) 及定制配方生成。各封装的 `Datasheet` 指向厂商图纸，图纸版本和页码见封装描述。
