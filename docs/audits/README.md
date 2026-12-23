@@ -1,5 +1,29 @@
 # 来源与迁移审计
 
+## 立创采购字段
+
+专用符号用隐藏字段 `LCSC` 保存默认订货编号。通用符号和未确定规格的系列不预填。派生符号单独核对，查不到对应编号时显式留空，避免沿用母符号的编号。
+
+符号名省略部分订货后缀时，当前默认选用 `74LVC163PW,118`、`BQ76905RGRR`、`MAX13487EESA+T`、`TBD62083AFNG,EL`、`TJA1044GTK/3Z`、`TPA2012D2RTJR` 和 `TPS61023DRLR`。
+
+## 杰盛微 JSM6288Q1
+
+依据维护者提供的 JSM6288Q1 V1.2 第 3 页引脚表和第 7 页框图按三相分组。按第 12 页建议，裸露焊盘 25 仅接 COM，与 6 脚叠放。资料字段指向[立创商品页](https://www.lcsc.com/product-detail/C52196409.html)。
+
+第 14 页 TQFN4040-24L 推荐焊盘与 KiCad 官方 QFN-24-1EP 封装的引脚间距均为 0.5 mm，对边焊盘内缘间距均为 3.10 mm，中心焊盘均为 2.70 × 2.70 mm。沿用官方外围焊盘 0.825 × 0.25 mm，原厂推荐值为 0.70 × 0.24 mm。
+
+## NXP TJA1044GTK/3Z
+
+`Flori_IC:TJA1044GTK-3` 派生自 KiCad 10.0.7 的 `Interface_CAN_LIN:TJA1049TK-3`，沿用 [KiCad 库许可及例外条款](../../LICENSES/KiCad-Libraries-LICENSE.md)。按 [NXP TJA1044 Rev. 8.0 第 5 页](https://www.nxp.com/docs/en/data-sheet/TJA1044.pdf#page=5) 核对 GTK/3 版本引脚，5 脚为 VIO，HVSON8 裸露焊盘 9 与 2 脚 GND 叠放。保留官方图形、引脚布局和封装引用。
+
+## AOS AON7934
+
+- STEP 由 SolidCraft 依据 PO-00136 Rev.C 标称尺寸自建。塑封体为 3 × 3 × 0.75 mm，金属端子底面位于 Z=0。定位凹点深度和边缘圆角为外观近似，侧壁按直壁简化。封装按原点直接挂载。
+
+- `Flori_Device:AON7934` 派生自 KiCad 10.0.7 的 `Transistor_FET:IRFI4019H`，保留原图形及 [KiCad 库许可和例外条款](../../LICENSES/KiCad-Libraries-LICENSE.md)。按 [AOS 数据手册 Rev.1.1 第 1 页](https://www.aosmd.com/sites/default/files/res/datasheets/AON7934.pdf) 修改引脚。G1 为 1，D1 为 2、3、4、10，S2 为 5、6、7，G2 为 8，S1/D2 为 9。D1、S2 各保留一个可见引脚，其余同名脚隐藏叠放。
+- `Flori_Package:AO_DFN3x3A-8-2EP_3x3mm_P0.65mm` 使用 KicadModTree 1.1.2 定制生成并经 KiCad 10 转存。铜层依据 [PO-00136 Rev.C 第 1 页推荐焊盘图](https://www.aosmd.com/sites/default/files/res/packaging_information/DFN3x3A_8L_EP2_S.pdf)。顶视图 1 脚在左上，左侧窄焊盘 10 接 D1，右侧宽焊盘 9 接开关节点，禁止短接。
+- 锡膏分窗为本库设计。9 号采用两个 0.84 × 1.02 mm 开口，10 号采用两个 0.46 × 1.02 mm 开口，覆盖率分别约 64% 和 65%，投产前按钢网工艺复核。
+
 ## 2026-12-19 共模电感与拨动开关
 
 以下封装复制自 KiCad 10.0.7 安装库，仅替换模型路径，沿用 [KiCad 库许可及例外条款](../../LICENSES/KiCad-Libraries-LICENSE.md)。
