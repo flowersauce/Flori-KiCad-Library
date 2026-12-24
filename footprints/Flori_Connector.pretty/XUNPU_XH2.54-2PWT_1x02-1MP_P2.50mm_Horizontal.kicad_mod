@@ -24,7 +24,7 @@
 			)
 		)
 	)
-	(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c7e44a81f30de8c68c02f943a9608fbd.pdf"
+	(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250929/E168D4AB40927A3227DD64997E3FA354.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

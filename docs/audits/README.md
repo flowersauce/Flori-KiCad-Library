@@ -6,9 +6,15 @@
 
 符号名省略部分订货后缀时，当前默认选用 `74LVC163PW,118`、`BQ76905RGRR`、`MAX13487EESA+T`、`TBD62083AFNG,EL`、`TJA1044GTK/3Z`、`TPA2012D2RTJR` 和 `TPS61023DRLR`。
 
+## TI DRV8300DRGE
+
+按 [TI SLVSFG5D 第 4 页表 6-1](https://www.ti.com/lit/ds/symlink/drv8300.pdf#page=4) 划分 A、B、C 三相和 D 公共电源与配置单元。GH 与 GL 间距 10.16 mm，与 AON7934 栅极对齐。按第 22 页接地布局说明将裸露焊盘 25 与 GND 6 叠放，7、8 脚按 NC 处理。封装参照 PDF 第 32–33 页 RGE0024B，复用 KiCad 官方 VQFN-24 封装。默认订货号为 [DRV8300DRGER](https://item.szlcsc.com/4223598.html)。
+
 ## 杰盛微 JSM6288Q1
 
-依据维护者提供的 JSM6288Q1 V1.2 第 3 页引脚表和第 7 页框图按三相分组。按第 12 页建议，裸露焊盘 25 仅接 COM，与 6 脚叠放。资料字段指向[立创商品页](https://www.lcsc.com/product-detail/C52196409.html)。
+由单体改为四个固定单元，A、B、C 对应通道 1、2、3，D 集中 VCC、COM、裸露焊盘及 NC。旧工程从库更新时需重新放置各单元并核对连线。
+
+依据维护者提供的 JSM6288Q1 V1.2 第 3 页引脚表和第 7 页框图按三相分组。按第 12 页建议，裸露焊盘 25 仅接 COM，与 6 脚叠放。资料字段指向[立创商城编号检索](https://so.szlcsc.com/global.html?k=C52196409)。
 
 第 14 页 TQFN4040-24L 推荐焊盘与 KiCad 官方 QFN-24-1EP 封装的引脚间距均为 0.5 mm，对边焊盘内缘间距均为 3.10 mm，中心焊盘均为 2.70 × 2.70 mm。沿用官方外围焊盘 0.825 × 0.25 mm，原厂推荐值为 0.70 × 0.24 mm。
 
@@ -83,6 +89,6 @@ CA-IS308x、CA-IS3115AW 和 CA-IS3642HW 的默认封装从 `PCM_Flori_Package:SO
 
 | 颜色 | 2P 料号 | 立创编号 | 4P 料号 | 立创编号 |
 | --- | --- | --- | --- | --- |
-| 米色 | `WAFER-XH254Z-2AM` | [C22751822](https://item.szlcsc.com/24478757.html) | `WAFER-XH254Z-4AM` | [C22751824](https://jlcpcb.com/partdetail/HanboElectronic-WAFER_XH254Z4AM/C22751824) |
-| 红色 | `WAFER-XH254Z-2AH` | [C22751786](https://www.lcsc.com/pl/product-detail/C22751786.html) | `WAFER-XH254Z-4AH` | [C22751788](https://jlcpcb.com/partdetail/HanboElectronic-WAFER_XH254Z4AH/C22751788) |
-| 蓝色 | `WAFER-XH254Z-2AL` | [C22751795](https://www.lcsc.com/it/product-detail/C22751795.html) | `WAFER-XH254Z-4AL` | [C22751797](https://item.szlcsc.com/24478732.html) |
+| 米色 | `WAFER-XH254Z-2AM` | [C22751822](https://item.szlcsc.com/24478757.html) | `WAFER-XH254Z-4AM` | [C22751824](https://item.szlcsc.com/24478759.html) |
+| 红色 | `WAFER-XH254Z-2AH` | [C22751786](https://item.szlcsc.com/24478721.html) | `WAFER-XH254Z-4AH` | [C22751788](https://item.szlcsc.com/24478723.html) |
+| 蓝色 | `WAFER-XH254Z-2AL` | [C22751795](https://item.szlcsc.com/24478730.html) | `WAFER-XH254Z-4AL` | [C22751797](https://item.szlcsc.com/24478732.html) |
