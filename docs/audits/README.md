@@ -6,6 +6,22 @@
 
 符号名省略部分订货后缀时，当前默认选用 `74LVC163PW,118`、`BQ76905RGRR`、`MAX13487EESA+T`、`TBD62083AFNG,EL`、`TJA1044GTK/3Z`、`TPA2012D2RTJR` 和 `TPS61023DRLR`。
 
+## 本地符号合并核对
+
+沿用原符号的引脚布局和 KiCad 官方封装。以下页码按核对时的 PDF 顺序记录。
+
+| 器件 | 厂商资料 | 引脚及封装依据 |
+| --- | --- | --- |
+| STM32G071CBU6 | ST DS12232 Rev 5 | 第 40 页图 8、42～48 页，UFQFPN48 第 128～129 页 |
+| CA-IF4805、4820、4850 全双工系列 | 川土微 [英文 V1.02](https://e.chipanalog.com/Public/Uploads/uploadfile/files/datasheet/CA-IF48xx_datasheet_Version1.02.pdf) | 第 5 页表 6-2，第 20～22 页 SOIC8、MSOP8、DFN8 |
+| WS726052M-8 | Will Semiconductor WS726052 Rev.1.1 | 第 1 页引脚图及订货表，MSOP-8L，订货号 WS726052M-8/TR |
+| SN74ACT244PWR | TI SCAS517G | 第 3 页，PW 第 35～36 页 |
+| REF3425IDBVR | TI SBAS804G | 第 4 页，DBV 第 26～27 页 |
+
+九款全双工符号共用[中文手册 V1.03](https://atta.szlcsc.com/search_file/pdf/46c0/5745/18dc/4435/78c5/5400/d73d/a041/46c0574518dc443578c55400d73da041.pdf)，第 5 页图 6-2 和表 6-2 与英文版引脚定义一致。
+
+川土微 FD 型号的机械图标出了裸露焊盘，表 6-2 仅定义 1～8 脚。保留独立无源 EP 9，不预设接地。FM、FS 和 FD 的采购编号按完整型号区分，未核实的派生型号显式留空。
+
 ## TI DRV8300DRGE
 
 按 [TI SLVSFG5D 第 4 页表 6-1](https://www.ti.com/lit/ds/symlink/drv8300.pdf#page=4) 划分 A、B、C 三相和 D 公共电源与配置单元。GH 与 GL 间距 10.16 mm，与 AON7934 栅极对齐。按第 22 页接地布局说明将裸露焊盘 25 与 GND 6 叠放，7、8 脚按 NC 处理。封装参照 PDF 第 32–33 页 RGE0024B，复用 KiCad 官方 VQFN-24 封装。默认订货号为 [DRV8300DRGER](https://item.szlcsc.com/4223598.html)。
@@ -14,7 +30,7 @@
 
 由单体改为四个固定单元，A、B、C 对应通道 1、2、3，D 集中 VCC、COM、裸露焊盘及 NC。旧工程从库更新时需重新放置各单元并核对连线。
 
-依据维护者提供的 JSM6288Q1 V1.2 第 3 页引脚表和第 7 页框图按三相分组。按第 12 页建议，裸露焊盘 25 仅接 COM，与 6 脚叠放。资料字段指向[立创商城编号检索](https://so.szlcsc.com/global.html?k=C52196409)。
+依据维护者提供的 JSM6288Q1 V1.2 第 3 页引脚表和第 7 页框图按三相分组。按第 12 页建议，裸露焊盘 25 仅接 COM，与 6 脚叠放。[立创商品页 C52196409](https://item.szlcsc.com/55031111.html)与[手册页](https://item.szlcsc.com/datasheet/JSM6288Q1/55031111.html)均对应 JSM6288Q1。
 
 第 14 页 TQFN4040-24L 推荐焊盘与 KiCad 官方 QFN-24-1EP 封装的引脚间距均为 0.5 mm，对边焊盘内缘间距均为 3.10 mm，中心焊盘均为 2.70 × 2.70 mm。沿用官方外围焊盘 0.825 × 0.25 mm，原厂推荐值为 0.70 × 0.24 mm。
 
