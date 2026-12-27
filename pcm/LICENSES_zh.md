@@ -2,6 +2,7 @@
 
 本包包含采用不同许可证的资源，不将第三方资源统一改为 MIT 授权。
 
+- ESP32-P4 封装取自 [Espressif KiCad 库](https://github.com/espressif/kicad-libraries)，授权见 licenses/Espressif-KiCad-LICENSE.md。QFN-48、VQFN-24、HVSON-8 封装取自 KiCad 官方库，三款配套模型由 Flori 自建。
 - `licenses/LICENSE`：仓库原有的 MIT 授权原文。
 - `licenses/KiCad-Libraries-LICENSE.md`：KiCad 元件库授权原文及其例外条款。
 - `provenance/imported-stock-assets.json`：导入封装与模型的来源、原库 ID、SHA-256 和文件头授权记录。

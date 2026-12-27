@@ -24,7 +24,7 @@
 
 ## TI DRV8300DRGE
 
-按 [TI SLVSFG5D 第 4 页表 6-1](https://www.ti.com/lit/ds/symlink/drv8300.pdf#page=4) 划分 A、B、C 三相和 D 公共电源与配置单元。GH 与 GL 间距 10.16 mm，与 AON7934 栅极对齐。按第 22 页接地布局说明将裸露焊盘 25 与 GND 6 叠放，7、8 脚按 NC 处理。封装参照 PDF 第 32–33 页 RGE0024B，复用 KiCad 官方 VQFN-24 封装。默认订货号为 [DRV8300DRGER](https://item.szlcsc.com/4223598.html)。
+按 [TI SLVSFG5D 第 4 页表 6-1](https://www.ti.com/lit/ds/symlink/drv8300.pdf#page=4) 划分 A、B、C 三相和 D 公共电源与配置单元。GH 与 GL 间距 10.16 mm，与 AON7934 栅极对齐。按第 22 页接地布局说明将裸露焊盘 25 与 GND 6 叠放，7、8 脚按 NC 处理。封装参照 PDF 第 32–33 页 RGE0024B，复用 KiCad 官方 VQFN-24 封装的 Flori 副本。默认订货号为 [DRV8300DRGER](https://item.szlcsc.com/4223598.html)。
 
 ## 杰盛微 JSM6288Q1
 
@@ -36,7 +36,7 @@
 
 ## NXP TJA1044GTK/3Z
 
-`Flori_IC:TJA1044GTK-3` 派生自 KiCad 10.0.7 的 `Interface_CAN_LIN:TJA1049TK-3`，沿用 [KiCad 库许可及例外条款](../../LICENSES/KiCad-Libraries-LICENSE.md)。按 [NXP TJA1044 Rev. 8.0 第 5 页](https://www.nxp.com/docs/en/data-sheet/TJA1044.pdf#page=5) 核对 GTK/3 版本引脚，5 脚为 VIO，HVSON8 裸露焊盘 9 与 2 脚 GND 叠放。保留官方图形、引脚布局和封装引用。
+`Flori_IC:TJA1044GTK-3` 派生自 KiCad 10.0.7 的 `Interface_CAN_LIN:TJA1049TK-3`，沿用 [KiCad 库许可及例外条款](../../LICENSES/KiCad-Libraries-LICENSE.md)。按 [NXP TJA1044 Rev. 8.0 第 5 页](https://www.nxp.com/docs/en/data-sheet/TJA1044.pdf#page=5) 核对 GTK/3 版本引脚，5 脚为 VIO，HVSON8 裸露焊盘 9 与 2 脚 GND 叠放。保留官方图形和引脚布局，默认引用带模型的 Flori 封装副本。
 
 ## AOS AON7934
 
