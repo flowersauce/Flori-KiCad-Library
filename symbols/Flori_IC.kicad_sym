@@ -1640,7 +1640,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.65mm_EP1.6x2.56mm"
+		(property "Footprint" "PCM_Flori_Package:DFN-8-1EP_3x3mm_P0.65mm_EP1.6x2.56mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2400,7 +2400,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.65mm_EP1.6x2.56mm"
+		(property "Footprint" "PCM_Flori_Package:DFN-8-1EP_3x3mm_P0.65mm_EP1.6x2.56mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2768,7 +2768,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.65mm_EP1.6x2.56mm"
+		(property "Footprint" "PCM_Flori_Package:DFN-8-1EP_3x3mm_P0.65mm_EP1.6x2.56mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
