@@ -114,3 +114,7 @@ CA-IS308x、CA-IS3115AW 和 CA-IS3642HW 的默认封装从 `PCM_Flori_Package:SO
 | 米色 | `WAFER-XH254Z-2AM` | [C22751822](https://item.szlcsc.com/24478757.html) | `WAFER-XH254Z-4AM` | [C22751824](https://item.szlcsc.com/24478759.html) |
 | 红色 | `WAFER-XH254Z-2AH` | [C22751786](https://item.szlcsc.com/24478721.html) | `WAFER-XH254Z-4AH` | [C22751788](https://item.szlcsc.com/24478723.html) |
 | 蓝色 | `WAFER-XH254Z-2AL` | [C22751795](https://item.szlcsc.com/24478730.html) | `WAFER-XH254Z-4AL` | [C22751797](https://item.szlcsc.com/24478732.html) |
+
+## 双向 TVS D_SOD-323_TVS
+
+封装和模型分别衍生自 KiCad 10 随附的 `Diode_SMD:D_SOD-323` 和 `Diode_SMD.3dshapes/D_SOD-323.step`，沿用 [KiCad 库许可及例外](../../LICENSES/KiCad-Libraries-LICENSE.md)。保留焊盘和模型几何，采用对称丝印、无极性装配图和原版矩形庭院，将模型色带改为本体色。仅用于双向器件，选型时核对具体料号的推荐焊盘。
